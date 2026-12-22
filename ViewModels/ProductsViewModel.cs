@@ -110,6 +110,13 @@ public partial class ProductsViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void Edit(Product? product)
+    {
+        SelectedProduct = product;
+    }
+
+
+    [RelayCommand]
     private void New()
     {
         editingId = 0;

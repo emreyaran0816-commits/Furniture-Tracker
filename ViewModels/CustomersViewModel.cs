@@ -114,6 +114,13 @@ public partial class CustomersViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void Edit(Customer? customer)
+    {
+        SelectedCustomer = customer;
+    }
+
+
+    [RelayCommand]
     private void New()
     {
         editingId = 0;

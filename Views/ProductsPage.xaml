@@ -62,6 +62,10 @@
                                         Style="{StaticResource MainButton}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=AddStockCommand}"
                                         CommandParameter="{Binding .}" />
+                                <Button Text="Edit"
+                                        Style="{StaticResource MainButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=EditCommand}"
+                                        CommandParameter="{Binding .}" />
                                 <Button Text="Delete"
                                         Style="{StaticResource DangerButton}"
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=DeleteCommand}"

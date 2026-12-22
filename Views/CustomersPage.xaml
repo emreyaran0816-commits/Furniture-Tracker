@@ -53,12 +53,16 @@
                                    Style="{StaticResource MutedText}"
                                    VerticalOptions="Center" />
 
-                            <Button Grid.Column="2"
-                                    Text="Delete"
-                                    Style="{StaticResource DangerButton}"
-                                    VerticalOptions="Center"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CustomersViewModel}}, Path=DeleteCommand}"
-                                    CommandParameter="{Binding .}" />
+                            <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                <Button Text="Edit"
+                                        Style="{StaticResource MainButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CustomersViewModel}}, Path=EditCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Delete"
+                                        Style="{StaticResource DangerButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CustomersViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>                            
 
                         </Grid>
                     </Border>
