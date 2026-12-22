@@ -1,4 +1,6 @@
 ﻿using FurnitureTracker.Services;
+using FurnitureTracker.ViewModels;
+using FurnitureTracker.Views;
 using Microsoft.Extensions.Logging;
 
 namespace FurnitureTracker;
@@ -19,6 +21,8 @@ public static class MauiProgram
 
 
 		builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+		builder.Services.AddSingleton<ProductsViewModel>();
+		builder.Services.AddSingleton<ProductsPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();
