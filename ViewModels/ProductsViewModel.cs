@@ -10,6 +10,7 @@ namespace FurnitureTracker.ViewModels;
 public partial class ProductsViewModel : ObservableObject
 {
     private readonly IProductRepository repository;
+    private List<Product> allProducts = new List<Product>();
     private int editingId = 0;
 
     public ObservableCollection<Product> Products { get; } = new ObservableCollection<Product>();
@@ -19,6 +20,9 @@ public partial class ProductsViewModel : ObservableObject
 
     [ObservableProperty]
     private string _statusMessage = "";
+
+    [ObservableProperty]
+    private string _searchText = "";
 
     [ObservableProperty]
     private Product? _selectedProduct;
@@ -59,20 +63,34 @@ public partial class ProductsViewModel : ObservableObject
 
         try
         {
-            List<Product> all = await repository.GetAllAsync();
-
-            Products.Clear();
-            foreach (Product product in all)
-            {
-                Products.Add(product);
-            }
-
-            StatusMessage = $"{Products.Count} products";
+            allProducts = await repository.GetAllAsync();
+            ShowProducts();
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    private void ShowProducts()
+    {
+        string search = SearchText.Trim();
+        List<Product> found = allProducts
+            .Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        Products.Clear();
+        foreach (Product product in found)
+        {
+            Products.Add(product);
+        }
+
+        StatusMessage = $"{Products.Count} products";
+    }
+
+    partial void OnSearchTextChanged(string value)
+    {
+        ShowProducts();
     }
 
     partial void OnSelectedProductChanged(Product? value)
@@ -144,6 +162,33 @@ public partial class ProductsViewModel : ObservableObject
 
         await repository.SaveAsync(product);
         New();
+        await LoadAsync();
+    }
+
+    [RelayCommand]
+    private async Task AddStockAsync(Product? product)
+    {
+        if (product == null)
+        {
+            return;
+        }
+
+        Product updated = new Product
+        {
+            Id = product.Id,
+            Name = product.Name,
+            Price = product.Price,
+            Volume = product.Volume,
+            Stock = product.Stock + 10
+        };
+
+        await repository.SaveAsync(updated);
+
+        if (editingId == product.Id)
+        {
+            New();
+        }
+
         await LoadAsync();
     }
 

@@ -17,6 +17,12 @@
                                HeightRequest="18"
                                WidthRequest="18" />
         </HorizontalStackLayout>
+        
+        <SearchBar Grid.Row="0"
+                   Text="{Binding SearchText}"
+                   Placeholder="Search by name"
+                   WidthRequest="300"
+                   HorizontalOptions="End" />
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Products}"
@@ -28,7 +34,7 @@
             </CollectionView.ItemsLayout>
 
             <CollectionView.EmptyView>
-                <Label Text="There are no products yet." Style="{StaticResource MutedText}" />
+                <Label Text="No products found." Style="{StaticResource MutedText}" />
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
@@ -51,12 +57,18 @@
                                        HorizontalOptions="End" />
                             </VerticalStackLayout>
 
-                            <Button Grid.Column="2"
-                                    Text="Delete"
-                                    Style="{StaticResource DangerButton}"
-                                    VerticalOptions="Center"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=DeleteCommand}"
-                                    CommandParameter="{Binding .}" />
+                                                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                <Button Text="+10 stock"
+                                        Style="{StaticResource MainButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=AddStockCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Text="Delete"
+                                        Style="{StaticResource DangerButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </HorizontalStackLayout>
+
+                            
 
                         </Grid>
                     </Border>
