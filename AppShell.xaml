@@ -22,5 +22,4 @@
                       ContentTemplate="{DataTemplate views:OrdersPage}"
                       Route="Orders" />
     </TabBar>
-
 </Shell>

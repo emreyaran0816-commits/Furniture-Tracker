@@ -29,6 +29,8 @@ public static class MauiProgram
 		builder.Services.AddSingleton<ProductsPage>();
 		builder.Services.AddSingleton<CustomersViewModel>();
 		builder.Services.AddSingleton<CustomersPage>();
+		builder.Services.AddSingleton<OrdersViewModel>();
+		builder.Services.AddSingleton<OrdersPage>();
 
 #if DEBUG
 		builder.Logging.AddDebug();

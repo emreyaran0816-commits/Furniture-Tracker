@@ -1,12 +1,88 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FurnitureTracker.ViewModels"
+             xmlns:models="clr-namespace:FurnitureTracker.Models"
              x:Class="FurnitureTracker.Views.OrdersPage"
-             Title="OrdersPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             x:DataType="vm:OrdersViewModel"
+             Title="Orders"
+             Style="{StaticResource AppPage}">
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,300" Padding="20" RowSpacing="12" ColumnSpacing="20">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource MutedText}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HeightRequest="18"
+                               WidthRequest="18" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Orders}">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="No orders found." Style="{StaticResource MutedText}" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Order">
+                    <Border Style="{StaticResource Card}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding CustomerName}" Style="{StaticResource CardTitle}" />
+                                <Label Text="{Binding ProductName}" Style="{StaticResource MutedText}" />
+                                <Label Text="{Binding Quantity, StringFormat='Quantity: {0}'}" Style="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding TotalPrice, StringFormat='{0:F2} EUR'}"
+                                       Style="{StaticResource CardTitle}"
+                                       HorizontalOptions="End" />
+                                <Label Text="{Binding Status}" Style="{StaticResource MutedText}" HorizontalOptions="End" />
+                                <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                       Style="{StaticResource MutedText}"
+                                       HorizontalOptions="End" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ScrollView Grid.Row="1" Grid.Column="1">
+            <Border Style="{StaticResource Card}" VerticalOptions="Start">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="New order" Style="{StaticResource CardTitle}" />
+
+                    <Label Text="Customer" Style="{StaticResource MutedText}" />
+                    <Picker ItemsSource="{Binding Customers}"
+                            SelectedItem="{Binding SelectedCustomer}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=models:Customer}" />
+
+                    <Label Text="Product" Style="{StaticResource MutedText}" />
+                    <Picker ItemsSource="{Binding Products}"
+                            SelectedItem="{Binding SelectedProduct}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=models:Product}" />
+
+                    <Label Text="Quantity" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Quantity}" Placeholder="e.g. 5" Keyboard="Numeric" />
+
+                    <Label Text="{Binding TotalText}" Style="{StaticResource CardTitle}" />
+                    <Label Text="{Binding FormMessage}" />
+
+                    <Button Text="Save" Style="{StaticResource MainButton}" Command="{Binding SaveCommand}" />
+                    <Button Text="Clear" Command="{Binding NewCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>
