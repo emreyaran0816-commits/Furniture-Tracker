@@ -1,12 +1,87 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:FurnitureTracker.ViewModels"
+             xmlns:models="clr-namespace:FurnitureTracker.Models"
              x:Class="FurnitureTracker.Views.CustomersPage"
-             Title="CustomersPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             x:DataType="vm:CustomersViewModel"
+             Title="Customers"
+             Style="{StaticResource AppPage}">
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,300" Padding="20" RowSpacing="12" ColumnSpacing="20">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource MutedText}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HeightRequest="18"
+                               WidthRequest="18" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Customers}"
+                        SelectedItem="{Binding SelectedCustomer}"
+                        SelectionMode="Single">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.EmptyView>
+                <Label Text="No customers found." Style="{StaticResource MutedText}" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Customer">
+                    <Border Style="{StaticResource Card}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
+                                <Label Text="{Binding Email}" Style="{StaticResource MutedText}" />
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Country}"
+                                   Style="{StaticResource MutedText}"
+                                   VerticalOptions="Center" />
+
+                            <Button Grid.Column="2"
+                                    Text="Delete"
+                                    Style="{StaticResource DangerButton}"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CustomersViewModel}}, Path=DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ScrollView Grid.Row="1" Grid.Column="1">
+            <Border Style="{StaticResource Card}" VerticalOptions="Start">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding FormTitle}" Style="{StaticResource CardTitle}" />
+
+                    <Label Text="Company name" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Name}" Placeholder="e.g. Zurich Wohnen AG" MaxLength="100" />
+
+                    <Label Text="Email" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Email}" Placeholder="e.g. info@company.com" Keyboard="Email" MaxLength="100" />
+
+                    <Label Text="Country" Style="{StaticResource MutedText}" />
+                    <Picker ItemsSource="{Binding Countries}" SelectedItem="{Binding Country}" />
+
+                    <Label Text="{Binding FormMessage}" />
+
+                    <Button Text="Save" Style="{StaticResource MainButton}" Command="{Binding SaveCommand}" />
+                    <Button Text="Clear" Command="{Binding NewCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+    </Grid>
+
 </ContentPage>
