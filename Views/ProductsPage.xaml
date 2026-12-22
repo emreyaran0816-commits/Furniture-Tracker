@@ -8,7 +8,7 @@
              Title="Products"
              Style="{StaticResource AppPage}">
 
-    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="12">
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,300" Padding="20" RowSpacing="12" ColumnSpacing="20">
 
         <HorizontalStackLayout Grid.Row="0" Spacing="10">
             <Label Text="{Binding StatusMessage}" Style="{StaticResource MutedText}" />
@@ -18,7 +18,10 @@
                                WidthRequest="18" />
         </HorizontalStackLayout>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}">
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Products}"
+                        SelectedItem="{Binding SelectedProduct}"
+                        SelectionMode="Single">
 
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
@@ -31,7 +34,7 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Product">
                     <Border Style="{StaticResource Card}">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
 
                             <VerticalStackLayout Grid.Column="0" Spacing="4">
                                 <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
@@ -48,12 +51,44 @@
                                        HorizontalOptions="End" />
                             </VerticalStackLayout>
 
+                            <Button Grid.Column="2"
+                                    Text="Delete"
+                                    Style="{StaticResource DangerButton}"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProductsViewModel}}, Path=DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+
                         </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
         </CollectionView>
+
+        <ScrollView Grid.Row="1" Grid.Column="1">
+            <Border Style="{StaticResource Card}" VerticalOptions="Start">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding FormTitle}" Style="{StaticResource CardTitle}" />
+
+                    <Label Text="Name" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Name}" Placeholder="e.g. Office Desk" MaxLength="60" />
+
+                    <Label Text="Price (EUR)" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Price}" Placeholder="e.g. 210" Keyboard="Numeric" />
+
+                    <Label Text="Volume (m3)" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Volume}" Placeholder="e.g. 0.35" Keyboard="Numeric" />
+
+                    <Label Text="Stock" Style="{StaticResource MutedText}" />
+                    <Entry Text="{Binding Stock}" Placeholder="e.g. 150" Keyboard="Numeric" />
+
+                    <Label Text="{Binding FormMessage}" />
+
+                    <Button Text="Save" Style="{StaticResource MainButton}" Command="{Binding SaveCommand}" />
+                    <Button Text="Clear" Command="{Binding NewCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
 
     </Grid>
 
