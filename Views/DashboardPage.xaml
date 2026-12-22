@@ -5,20 +5,24 @@
              Title="Dashboard"
              Style="{StaticResource AppPage}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="16">
+    <Border Style="{StaticResource Card}"
+            WidthRequest="320"
+            HeightRequest="320"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
 
-            <Label Text="Furniture Tracker" Style="{StaticResource PageTitle}" />
-
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Welcome" Style="{StaticResource CardTitle}" />
-                    <Label Text="Follow products, customers, orders and containers in one place."
-                           Style="{StaticResource MutedText}" />
-                </VerticalStackLayout>
-            </Border>
-
+        <VerticalStackLayout Spacing="16" VerticalOptions="Center">
+            <Label Text="Furniture Tracker"
+                   Style="{StaticResource PageTitle}"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Welcome"
+                   Style="{StaticResource CardTitle}"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="Follow products, customers and orders in one place."
+                   Style="{StaticResource MutedText}"
+                   HorizontalTextAlignment="Center" />
         </VerticalStackLayout>
-    </ScrollView>
+
+    </Border>
 
 </ContentPage>
