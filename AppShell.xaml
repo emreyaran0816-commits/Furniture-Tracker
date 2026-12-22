@@ -3,12 +3,25 @@
     x:Class="FurnitureTracker.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:FurnitureTracker"
-    Title="FurnitureTracker">
+    xmlns:views="clr-namespace:FurnitureTracker.Views"
+    Title="Furniture Tracker">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent Title="Dashboard"
+                      ContentTemplate="{DataTemplate views:DashboardPage}"
+                      Route="Dashboard" />
+        <ShellContent Title="Products"
+                      ContentTemplate="{DataTemplate views:ProductsPage}"
+                      Route="Products" />
+        <ShellContent Title="Customers"
+                      ContentTemplate="{DataTemplate views:CustomersPage}"
+                      Route="Customers" />
+        <ShellContent Title="Orders"
+                      ContentTemplate="{DataTemplate views:OrdersPage}"
+                      Route="Orders" />
+        <ShellContent Title="Containers"
+                      ContentTemplate="{DataTemplate views:ContainersPage}"
+                      Route="Containers" />
+    </TabBar>
 
 </Shell>
