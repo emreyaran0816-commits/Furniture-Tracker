@@ -21,9 +21,6 @@
         <ShellContent Title="Orders"
                       ContentTemplate="{DataTemplate views:OrdersPage}"
                       Route="Orders" />
-        <ShellContent Title="Containers"
-                      ContentTemplate="{DataTemplate views:ContainersPage}"
-                      Route="Containers" />
     </TabBar>
 
 </Shell>
