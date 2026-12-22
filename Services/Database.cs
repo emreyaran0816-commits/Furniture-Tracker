@@ -25,6 +25,8 @@ public class Database
                 SQLiteAsyncConnection newConnection = new SQLiteAsyncConnection(path);
                 await newConnection.CreateTableAsync<Product>();
                 await AddSampleProductsAsync(newConnection);
+                await newConnection.CreateTableAsync<Customer>();
+                await AddSampleCustomersAsync(newConnection);
                 connection = newConnection;
             }
 
@@ -54,5 +56,24 @@ public class Database
         };
 
         await db.InsertAllAsync(products);
+    }
+
+    private async Task AddSampleCustomersAsync(SQLiteAsyncConnection db)
+    {
+        int count = await db.Table<Customer>().CountAsync();
+        if (count > 0)
+        {
+            return;
+        }
+
+        List<Customer> customers = new List<Customer>
+        {
+            new Customer { Name = "Berlin Home GmbH", Email = "orders@berlinhome.example", Country = "Germany" },
+            new Customer { Name = "Maison Paris SARL", Email = "achat@maisonparis.example", Country = "France" },
+            new Customer { Name = "Dutch Living BV", Email = "info@dutchliving.example", Country = "Netherlands" },
+            new Customer { Name = "London Interiors Ltd", Email = "buy@londoninteriors.example", Country = "United Kingdom" }
+        };
+
+        await db.InsertAllAsync(customers);
     }
 }
