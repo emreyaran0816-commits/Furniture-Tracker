@@ -9,6 +9,7 @@ namespace FurnitureTracker.ViewModels;
 public partial class CustomersViewModel : ObservableObject
 {
     private readonly ICustomerRepository repository;
+    private List<Customer> allCustomers = new List<Customer>();
     private int editingId = 0;
 
     public ObservableCollection<Customer> Customers { get; } = new ObservableCollection<Customer>();
@@ -24,6 +25,9 @@ public partial class CustomersViewModel : ObservableObject
 
     [ObservableProperty]
     private string _statusMessage = "";
+    
+    [ObservableProperty]
+    private string _searchText = "";
 
     [ObservableProperty]
     private Customer? _selectedCustomer;
@@ -62,21 +66,37 @@ public partial class CustomersViewModel : ObservableObject
 
         try
         {
-            List<Customer> all = await repository.GetAllAsync();
-
-            Customers.Clear();
-            foreach (Customer customer in all)
-            {
-                Customers.Add(customer);
-            }
-
-            StatusMessage = $"{Customers.Count} customers";
+            allCustomers = await repository.GetAllAsync();
+            ShowCustomers();
         }
         finally
         {
             IsBusy = false;
         }
     }
+
+        private void ShowCustomers()
+    {
+        string search = SearchText.Trim();
+        List<Customer> found = allCustomers
+            .Where(c => c.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                     || c.Country.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        Customers.Clear();
+        foreach (Customer customer in found)
+        {
+            Customers.Add(customer);
+        }
+
+        StatusMessage = $"{Customers.Count} customers";
+    }
+
+    partial void OnSearchTextChanged(string value)
+    {
+        ShowCustomers();
+    }
+
 
     partial void OnSelectedCustomerChanged(Customer? value)
     {

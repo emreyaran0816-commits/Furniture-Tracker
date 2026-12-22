@@ -18,6 +18,13 @@
                                WidthRequest="18" />
         </HorizontalStackLayout>
 
+        
+        <SearchBar Grid.Row="0"
+                   Text="{Binding SearchText}"
+                   Placeholder="Search by name or country"
+                   WidthRequest="300"
+                   HorizontalOptions="End" />
+
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Customers}"
                         SelectedItem="{Binding SelectedCustomer}"
