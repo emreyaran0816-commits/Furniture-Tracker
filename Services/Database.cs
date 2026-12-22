@@ -27,6 +27,8 @@ public class Database
                 await AddSampleProductsAsync(newConnection);
                 await newConnection.CreateTableAsync<Customer>();
                 await AddSampleCustomersAsync(newConnection);
+                await newConnection.CreateTableAsync<Order>();
+                await AddSampleOrdersAsync(newConnection);
                 connection = newConnection;
             }
 
@@ -75,5 +77,41 @@ public class Database
         };
 
         await db.InsertAllAsync(customers);
+    }
+
+    private async Task AddSampleOrdersAsync(SQLiteAsyncConnection db)
+    {
+        int count = await db.Table<Order>().CountAsync();
+        if (count > 0)
+        {
+            return;
+        }
+
+        List<Order> orders = new List<Order>
+        {
+            new Order
+            {
+                CustomerId = 1, CustomerName = "Berlin Home GmbH",
+                ProductId = 1, ProductName = "Compact 3-Seat Sofa",
+                Quantity = 30, TotalPrice = 13500,
+                Date = DateTime.Today.AddDays(-20), Status = OrderStatus.Delivered, IsPaid = true
+            },
+            new Order
+            {
+                CustomerId = 2, CustomerName = "Maison Paris SARL",
+                ProductId = 3, ProductName = "Extendable Dining Table",
+                Quantity = 50, TotalPrice = 16000,
+                Date = DateTime.Today.AddDays(-10), Status = OrderStatus.Shipped, IsPaid = false
+            },
+            new Order
+            {
+                CustomerId = 3, CustomerName = "Dutch Living BV",
+                ProductId = 5, ProductName = "2-Door Wardrobe",
+                Quantity = 12, TotalPrice = 4560,
+                Date = DateTime.Today.AddDays(-2), Status = OrderStatus.Pending, IsPaid = false
+            }
+        };
+
+        await db.InsertAllAsync(orders);
     }
 }

@@ -24,6 +24,7 @@ public static class MauiProgram
 		builder.Services.AddSingleton(new Database(databasePath));
 		builder.Services.AddSingleton<IProductRepository, SqliteProductRepository>();
 		builder.Services.AddSingleton<ICustomerRepository, SqliteCustomerRepository>();
+		builder.Services.AddSingleton<IOrderRepository, SqliteOrderRepository>();
 		builder.Services.AddSingleton<ProductsViewModel>();
 		builder.Services.AddSingleton<ProductsPage>();
 		builder.Services.AddSingleton<CustomersViewModel>();
