@@ -20,7 +20,9 @@ public static class MauiProgram
 
 
 
-		builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
+			string databasePath = Path.Combine(FileSystem.AppDataDirectory, "furniture.db3");
+		builder.Services.AddSingleton(new Database(databasePath));
+		builder.Services.AddSingleton<IProductRepository, SqliteProductRepository>();
 		builder.Services.AddSingleton<ProductsViewModel>();
 		builder.Services.AddSingleton<ProductsPage>();
 
